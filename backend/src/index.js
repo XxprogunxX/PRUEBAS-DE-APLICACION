@@ -15,11 +15,20 @@ const authMiddleware = require('./middleware/auth')
 const gastosRoutes = require('./routes/routes')
 
 const PORT = process.env.PORT || 3000
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:3001')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
 
 // Configuración
 app.use(
   cors({
-    origin: 'http://localhost:3001',
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true)
+      }
+      return callback(new Error('Origen no permitido por CORS'))
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })

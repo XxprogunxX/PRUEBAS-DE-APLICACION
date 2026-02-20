@@ -30,6 +30,7 @@ PORT=3000
 MONGODB_URI=mongodb://localhost:27017/gastos-personales
 JWT_SECRET=tu_clave_secreta_aqui
 NODE_ENV=development
+CORS_ORIGIN=http://localhost:3001
 ```
 
 ## Ejecutar el servidor
